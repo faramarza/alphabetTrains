@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="Magento_Sales::sales">
+                    <resource id="AlphabetTrains_PurchaseOrder::purchase_orders" title="Purchase Orders" sortOrder="100">
+                        <resource id="AlphabetTrains_PurchaseOrder::view" title="View Submissions" sortOrder="10"/>
+                        <resource id="AlphabetTrains_PurchaseOrder::manage" title="Manage Submissions" sortOrder="20"/>
+                    </resource>
+                </resource>
+                <resource id="Magento_Backend::stores">
+                    <resource id="Magento_Backend::stores_settings">
+                        <resource id="Magento_Config::config">
+                            <resource id="AlphabetTrains_PurchaseOrder::config" title="Purchase Order Settings" sortOrder="100"/>
+                        </resource>
+                    </resource>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>

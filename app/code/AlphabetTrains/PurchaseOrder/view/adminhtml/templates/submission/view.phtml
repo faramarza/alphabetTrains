@@ -1,0 +1,131 @@
+<?php
+/** @var \AlphabetTrains\PurchaseOrder\Block\Adminhtml\Submission\View $block */
+$submission = $block->getSubmission();
+if (!$submission->getId()) {
+    return;
+}
+?>
+<div class="po-submission-detail">
+    <div class="admin__page-section">
+        <div class="admin__page-section-title">
+            <span class="title"><?= $block->escapeHtml(__('Status')) ?></span>
+        </div>
+        <div class="admin__page-section-content">
+            <form action="<?= $block->escapeUrl($block->getSaveUrl()) ?>" method="post">
+                <?= /* @noEscape */ $block->getBlockHtml('formkey') ?>
+                <input type="hidden" name="entity_id" value="<?= (int) $submission->getId() ?>"/>
+                <div class="admin__field">
+                    <label class="admin__field-label" for="status"><span><?= $block->escapeHtml(__('Status')) ?></span></label>
+                    <div class="admin__field-control">
+                        <select name="status" id="status" class="admin__control-select">
+                            <?php foreach ($block->getStatusOptions() as $value => $label): ?>
+                                <option value="<?= $block->escapeHtmlAttr($value) ?>"
+                                    <?= $submission->getData('status') === $value ? 'selected' : '' ?>>
+                                    <?= $block->escapeHtml($label) ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <button type="submit" class="action-default scalable save primary" style="margin-left:10px;">
+                            <span><?= $block->escapeHtml(__('Update Status')) ?></span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="admin__page-section">
+        <div class="admin__page-section-title">
+            <span class="title"><?= $block->escapeHtml(__('Organization Information')) ?></span>
+        </div>
+        <div class="admin__page-section-content">
+            <table class="admin__table-secondary">
+                <tr><th><?= $block->escapeHtml(__('Organization Name')) ?></th><td><?= $block->escapeHtml($submission->getData('organization_name')) ?></td></tr>
+                <tr><th><?= $block->escapeHtml(__('Contact Name')) ?></th><td><?= $block->escapeHtml($submission->getData('contact_name')) ?></td></tr>
+                <tr><th><?= $block->escapeHtml(__('Email')) ?></th><td><?= $block->escapeHtml($submission->getData('email')) ?></td></tr>
+                <tr><th><?= $block->escapeHtml(__('Phone')) ?></th><td><?= $block->escapeHtml($submission->getData('phone')) ?></td></tr>
+                <?php if ($submission->getData('department')): ?>
+                <tr><th><?= $block->escapeHtml(__('Department')) ?></th><td><?= $block->escapeHtml($submission->getData('department')) ?></td></tr>
+                <?php endif; ?>
+            </table>
+        </div>
+    </div>
+
+    <div class="admin__page-section">
+        <div class="admin__page-section-title">
+            <span class="title"><?= $block->escapeHtml(__('Order Details')) ?></span>
+        </div>
+        <div class="admin__page-section-content">
+            <table class="admin__table-secondary">
+                <tr><th><?= $block->escapeHtml(__('PO Number')) ?></th><td><?= $block->escapeHtml($submission->getData('po_number')) ?></td></tr>
+                <tr><th><?= $block->escapeHtml(__('Billing Address')) ?></th><td><?= $block->escapeHtml($submission->getData('billing_address')) ?></td></tr>
+                <tr><th><?= $block->escapeHtml(__('Shipping Address')) ?></th><td><?= $block->escapeHtml($submission->getData('shipping_address')) ?></td></tr>
+                <?php if ($submission->getData('tax_exempt_id')): ?>
+                <tr><th><?= $block->escapeHtml(__('Tax Exempt ID')) ?></th><td><?= $block->escapeHtml($submission->getData('tax_exempt_id')) ?></td></tr>
+                <?php endif; ?>
+            </table>
+        </div>
+    </div>
+
+    <div class="admin__page-section">
+        <div class="admin__page-section-title">
+            <span class="title"><?= $block->escapeHtml(__('Delivery Requirements')) ?></span>
+        </div>
+        <div class="admin__page-section-content">
+            <table class="admin__table-secondary">
+                <tr><th><?= $block->escapeHtml(__('Notify Before Delivery')) ?></th><td><?= $submission->getData('delivery_notify_before') ? $block->escapeHtml(__('Yes')) : $block->escapeHtml(__('No')) ?></td></tr>
+                <tr><th><?= $block->escapeHtml(__('Lift Gate Service')) ?></th><td><?= $submission->getData('delivery_lift_gate') ? $block->escapeHtml(__('Yes')) : $block->escapeHtml(__('No')) ?></td></tr>
+                <tr><th><?= $block->escapeHtml(__('Inside Delivery')) ?></th><td><?= $submission->getData('delivery_inside') ? $block->escapeHtml(__('Yes')) : $block->escapeHtml(__('No')) ?></td></tr>
+                <tr><th><?= $block->escapeHtml(__('Appointment Required')) ?></th><td><?= $submission->getData('delivery_appointment_required') ? $block->escapeHtml(__('Yes')) : $block->escapeHtml(__('No')) ?></td></tr>
+                <?php if ($submission->getData('delivery_notes')): ?>
+                <tr><th><?= $block->escapeHtml(__('Delivery Notes')) ?></th><td><?= $block->escapeHtml($submission->getData('delivery_notes')) ?></td></tr>
+                <?php endif; ?>
+            </table>
+        </div>
+    </div>
+
+    <div class="admin__page-section">
+        <div class="admin__page-section-title">
+            <span class="title"><?= $block->escapeHtml(__('Documents')) ?></span>
+        </div>
+        <div class="admin__page-section-content">
+            <table class="admin__table-secondary">
+                <?php if ($submission->getData('po_file_path')): ?>
+                <tr>
+                    <th><?= $block->escapeHtml(__('Purchase Order Document')) ?></th>
+                    <td><a href="<?= $block->escapeUrl($block->getFileUrl($submission->getData('po_file_path'))) ?>" target="_blank"><?= $block->escapeHtml($submission->getData('po_file_name')) ?></a></td>
+                </tr>
+                <?php endif; ?>
+                <?php if ($submission->getData('tax_exempt_file_path')): ?>
+                <tr>
+                    <th><?= $block->escapeHtml(__('Tax Exempt Certificate')) ?></th>
+                    <td><a href="<?= $block->escapeUrl($block->getFileUrl($submission->getData('tax_exempt_file_path'))) ?>" target="_blank"><?= $block->escapeHtml($submission->getData('tax_exempt_file_name')) ?></a></td>
+                </tr>
+                <?php endif; ?>
+                <?php if ($submission->getData('supporting_file_path')): ?>
+                <tr>
+                    <th><?= $block->escapeHtml(__('Supporting Document')) ?></th>
+                    <td><a href="<?= $block->escapeUrl($block->getFileUrl($submission->getData('supporting_file_path'))) ?>" target="_blank"><?= $block->escapeHtml($submission->getData('supporting_file_name')) ?></a></td>
+                </tr>
+                <?php endif; ?>
+            </table>
+        </div>
+    </div>
+
+    <?php if ($submission->getData('notes')): ?>
+    <div class="admin__page-section">
+        <div class="admin__page-section-title">
+            <span class="title"><?= $block->escapeHtml(__('Notes')) ?></span>
+        </div>
+        <div class="admin__page-section-content">
+            <p><?= $block->escapeHtml($submission->getData('notes')) ?></p>
+        </div>
+    </div>
+    <?php endif; ?>
+
+    <div class="admin__page-section" style="margin-top:20px;">
+        <button type="button" class="action-default scalable back" onclick="setLocation('<?= $block->escapeJs($block->getBackUrl()) ?>')">
+            <span><?= $block->escapeHtml(__('Back to List')) ?></span>
+        </button>
+    </div>
+</div>

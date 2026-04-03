@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="purchase_order_admin_notification"
+              label="Purchase Order - Admin Notification"
+              file="admin_notification.html"
+              type="html"
+              module="AlphabetTrains_PurchaseOrder"
+              area="frontend"/>
+    <template id="purchase_order_customer_confirmation"
+              label="Purchase Order - Customer Confirmation"
+              file="customer_confirmation.html"
+              type="html"
+              module="AlphabetTrains_PurchaseOrder"
+              area="frontend"/>
+</config>

@@ -1,0 +1,29 @@
+<!--@subject Purchase Order Received: {{var po_number}} @-->
+<!--@vars
+{"var contact_name":"Contact Name","var po_number":"PO Number","var organization_name":"Organization Name"}
+@-->
+
+{{template config_path="design/email/header_template"}}
+
+<table>
+    <tr class="email-intro">
+        <td>
+            <h1 style="font-size:22px;font-weight:normal;">Purchase Order Received</h1>
+        </td>
+    </tr>
+    <tr class="email-information">
+        <td>
+            <p>Dear {{var contact_name}},</p>
+
+            <p>Thank you for submitting your purchase order <strong>{{var po_number}}</strong> on behalf of <strong>{{var organization_name}}</strong>.</p>
+
+            <p>Your purchase order has been received and is being reviewed by our team. We will contact you if any additional information is needed.</p>
+
+            <p>If you have any questions, please don't hesitate to reach out to us.</p>
+
+            <p>Thank you for choosing Alphabet Trains &amp; Toys.</p>
+        </td>
+    </tr>
+</table>
+
+{{template config_path="design/email/footer_template"}}

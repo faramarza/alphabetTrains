@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      layout="1column"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <title>Submit a Purchase Order</title>
+        <css src="AlphabetTrains_PurchaseOrder::css/po-form.css"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="AlphabetTrains\PurchaseOrder\Block\Form"
+                   name="purchaseorder.form"
+                   template="AlphabetTrains_PurchaseOrder::form.phtml"
+                   cacheable="false"/>
+        </referenceContainer>
+    </body>
+</page>

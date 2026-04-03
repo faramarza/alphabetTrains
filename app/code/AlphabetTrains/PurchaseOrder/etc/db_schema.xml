@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="purchase_order_submission" resource="default" engine="innodb" comment="Purchase Order Submissions">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true" comment="Entity ID"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <column xsi:type="varchar" name="organization_name" nullable="false" length="255" comment="Organization Name"/>
+        <column xsi:type="varchar" name="contact_name" nullable="false" length="255" comment="Contact Name"/>
+        <column xsi:type="varchar" name="email" nullable="false" length="255" comment="Email"/>
+        <column xsi:type="varchar" name="phone" nullable="false" length="50" comment="Phone"/>
+        <column xsi:type="varchar" name="department" nullable="true" length="255" comment="Department"/>
+        <column xsi:type="varchar" name="po_number" nullable="false" length="255" comment="Purchase Order Number"/>
+        <column xsi:type="text" name="billing_address" nullable="false" comment="Billing Address"/>
+        <column xsi:type="text" name="shipping_address" nullable="false" comment="Shipping Address"/>
+        <column xsi:type="varchar" name="tax_exempt_id" nullable="true" length="255" comment="Tax Exempt ID"/>
+        <column xsi:type="boolean" name="delivery_notify_before" nullable="false" default="0" comment="Notify Before Delivery"/>
+        <column xsi:type="boolean" name="delivery_lift_gate" nullable="false" default="0" comment="Lift Gate Service"/>
+        <column xsi:type="boolean" name="delivery_inside" nullable="false" default="0" comment="Inside Delivery"/>
+        <column xsi:type="boolean" name="delivery_appointment_required" nullable="false" default="0" comment="Delivery Appointment Required"/>
+        <column xsi:type="text" name="delivery_notes" nullable="true" comment="Delivery Notes"/>
+        <column xsi:type="varchar" name="po_file_name" nullable="true" length="255" comment="PO File Name"/>
+        <column xsi:type="varchar" name="po_file_path" nullable="true" length="255" comment="PO File Path"/>
+        <column xsi:type="varchar" name="tax_exempt_file_name" nullable="true" length="255" comment="Tax Exempt File Name"/>
+        <column xsi:type="varchar" name="tax_exempt_file_path" nullable="true" length="255" comment="Tax Exempt File Path"/>
+        <column xsi:type="varchar" name="supporting_file_name" nullable="true" length="255" comment="Supporting File Name"/>
+        <column xsi:type="varchar" name="supporting_file_path" nullable="true" length="255" comment="Supporting File Path"/>
+        <column xsi:type="text" name="notes" nullable="true" comment="Notes"/>
+        <column xsi:type="varchar" name="status" nullable="false" length="50" default="New" comment="Status"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <index referenceId="PURCHASE_ORDER_SUBMISSION_EMAIL" indexType="btree">
+            <column name="email"/>
+        </index>
+        <index referenceId="PURCHASE_ORDER_SUBMISSION_PO_NUMBER" indexType="btree">
+            <column name="po_number"/>
+        </index>
+        <index referenceId="PURCHASE_ORDER_SUBMISSION_STATUS" indexType="btree">
+            <column name="status"/>
+        </index>
+    </table>
+</schema>

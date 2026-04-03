@@ -1,0 +1,73 @@
+<!--@subject New Purchase Order Submission: {{var po_number}} @-->
+<!--@vars
+{"var organization_name":"Organization Name","var contact_name":"Contact Name","var email":"Email","var phone":"Phone","var department":"Department","var po_number":"PO Number","var billing_address":"Billing Address","var shipping_address":"Shipping Address","var tax_exempt_id":"Tax Exempt ID","var delivery_services":"Delivery Services","var delivery_notes":"Delivery Notes","var po_file_name":"PO File","var tax_exempt_file_name":"Tax Exempt File","var supporting_file_name":"Supporting File","var notes":"Notes"}
+@-->
+
+{{template config_path="design/email/header_template"}}
+
+<table>
+    <tr class="email-intro">
+        <td>
+            <h1 style="font-size:22px;font-weight:normal;">New Purchase Order Submission</h1>
+            <p>A new purchase order has been submitted and requires review.</p>
+        </td>
+    </tr>
+    <tr class="email-information">
+        <td>
+            <h2 style="font-size:16px;">Organization Information</h2>
+            <table class="order-details" cellpadding="4">
+                <tr><td><strong>Organization:</strong></td><td>{{var organization_name}}</td></tr>
+                <tr><td><strong>Contact:</strong></td><td>{{var contact_name}}</td></tr>
+                <tr><td><strong>Email:</strong></td><td>{{var email}}</td></tr>
+                <tr><td><strong>Phone:</strong></td><td>{{var phone}}</td></tr>
+                {{depend department}}
+                <tr><td><strong>Department:</strong></td><td>{{var department}}</td></tr>
+                {{/depend}}
+            </table>
+
+            <h2 style="font-size:16px;">Order Details</h2>
+            <table class="order-details" cellpadding="4">
+                <tr><td><strong>PO Number:</strong></td><td>{{var po_number}}</td></tr>
+                <tr><td><strong>Billing Address:</strong></td><td>{{var billing_address}}</td></tr>
+                <tr><td><strong>Shipping Address:</strong></td><td>{{var shipping_address}}</td></tr>
+                {{depend tax_exempt_id}}
+                <tr><td><strong>Tax Exempt ID:</strong></td><td>{{var tax_exempt_id}}</td></tr>
+                {{/depend}}
+            </table>
+
+            {{depend delivery_services}}
+            <h2 style="font-size:16px;">Delivery Requirements</h2>
+            <table class="order-details" cellpadding="4">
+                <tr><td><strong>Services:</strong></td><td>{{var delivery_services}}</td></tr>
+                {{depend delivery_notes}}
+                <tr><td><strong>Delivery Notes:</strong></td><td>{{var delivery_notes}}</td></tr>
+                {{/depend}}
+            </table>
+            {{/depend}}
+
+            <h2 style="font-size:16px;">Documents</h2>
+            <table class="order-details" cellpadding="4">
+                {{depend po_file_name}}
+                <tr><td><strong>PO Document:</strong></td><td>{{var po_file_name}}</td></tr>
+                {{/depend}}
+                {{depend tax_exempt_file_name}}
+                <tr><td><strong>Tax Exempt Certificate:</strong></td><td>{{var tax_exempt_file_name}}</td></tr>
+                {{/depend}}
+                {{depend supporting_file_name}}
+                <tr><td><strong>Supporting Document:</strong></td><td>{{var supporting_file_name}}</td></tr>
+                {{/depend}}
+            </table>
+
+            {{depend notes}}
+            <h2 style="font-size:16px;">Notes</h2>
+            <p>{{var notes}}</p>
+            {{/depend}}
+
+            <p style="margin-top:20px;padding:10px;background:#fff3cd;border:1px solid #ffc107;border-radius:4px;">
+                <strong>Note:</strong> Additional delivery services may require extra charges. Confirm before processing.
+            </p>
+        </td>
+    </tr>
+</table>
+
+{{template config_path="design/email/footer_template"}}

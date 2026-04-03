@@ -1,0 +1,38 @@
+{
+    "purchase_order_submission": {
+        "column": {
+            "entity_id": true,
+            "created_at": true,
+            "organization_name": true,
+            "contact_name": true,
+            "email": true,
+            "phone": true,
+            "department": true,
+            "po_number": true,
+            "billing_address": true,
+            "shipping_address": true,
+            "tax_exempt_id": true,
+            "delivery_notify_before": true,
+            "delivery_lift_gate": true,
+            "delivery_inside": true,
+            "delivery_appointment_required": true,
+            "delivery_notes": true,
+            "po_file_name": true,
+            "po_file_path": true,
+            "tax_exempt_file_name": true,
+            "tax_exempt_file_path": true,
+            "supporting_file_name": true,
+            "supporting_file_path": true,
+            "notes": true,
+            "status": true
+        },
+        "index": {
+            "PURCHASE_ORDER_SUBMISSION_EMAIL": true,
+            "PURCHASE_ORDER_SUBMISSION_PO_NUMBER": true,
+            "PURCHASE_ORDER_SUBMISSION_STATUS": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

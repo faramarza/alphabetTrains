@@ -1,0 +1,173 @@
+<?php
+/** @var \AlphabetTrains\PurchaseOrder\Block\Form $block */
+?>
+<div class="po-form-wrapper">
+    <div class="po-form-intro">
+        <h1><?= $block->escapeHtml(__('Submit a Purchase Order')) ?></h1>
+        <p class="po-intro-text">
+            <?= $block->escapeHtml(__('Alphabet Trains & Toys accepts purchase orders from schools, educational programs, and organizations. Use the form below to submit your PO and any required documents.')) ?>
+        </p>
+        <ul class="po-trust-bullets">
+            <li><?= $block->escapeHtml(__('Made in USA products')) ?></li>
+            <li><?= $block->escapeHtml(__('Free shipping within continental US')) ?></li>
+            <li><?= $block->escapeHtml(__('Fast processing')) ?></li>
+            <li><?= $block->escapeHtml(__('Experience serving schools')) ?></li>
+        </ul>
+    </div>
+
+    <form id="po-submission-form"
+          action="<?= $block->escapeUrl($block->getFormAction()) ?>"
+          method="post"
+          enctype="multipart/form-data"
+          data-mage-init='{"validation": {}}'>
+        <?= /* @noEscape */ $block->getBlockHtml('formkey') ?>
+
+        <!-- Honeypot -->
+        <div style="position:absolute;left:-9999px;" aria-hidden="true">
+            <label for="website_url">Leave this field empty</label>
+            <input type="text" name="website_url" id="website_url" value="" tabindex="-1" autocomplete="off"/>
+        </div>
+
+        <!-- Section 1: Organization Info -->
+        <fieldset class="fieldset po-section">
+            <legend class="legend"><span><?= $block->escapeHtml(__('Organization Information')) ?></span></legend>
+            <div class="field required">
+                <label class="label" for="organization_name"><span><?= $block->escapeHtml(__('Organization Name')) ?></span></label>
+                <div class="control">
+                    <input type="text" name="organization_name" id="organization_name" class="input-text" required data-validate='{"required":true}'/>
+                </div>
+            </div>
+            <div class="field required">
+                <label class="label" for="contact_name"><span><?= $block->escapeHtml(__('Contact Name')) ?></span></label>
+                <div class="control">
+                    <input type="text" name="contact_name" id="contact_name" class="input-text" required data-validate='{"required":true}'/>
+                </div>
+            </div>
+            <div class="field required">
+                <label class="label" for="email"><span><?= $block->escapeHtml(__('Email')) ?></span></label>
+                <div class="control">
+                    <input type="email" name="email" id="email" class="input-text" required data-validate='{"required":true, "validate-email":true}'/>
+                </div>
+            </div>
+            <div class="field required">
+                <label class="label" for="phone"><span><?= $block->escapeHtml(__('Phone')) ?></span></label>
+                <div class="control">
+                    <input type="tel" name="phone" id="phone" class="input-text" required data-validate='{"required":true}'/>
+                </div>
+            </div>
+            <div class="field">
+                <label class="label" for="department"><span><?= $block->escapeHtml(__('Department')) ?></span></label>
+                <div class="control">
+                    <input type="text" name="department" id="department" class="input-text"/>
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Section 2: Order Details -->
+        <fieldset class="fieldset po-section">
+            <legend class="legend"><span><?= $block->escapeHtml(__('Order Details')) ?></span></legend>
+            <div class="field required">
+                <label class="label" for="po_number"><span><?= $block->escapeHtml(__('Purchase Order Number')) ?></span></label>
+                <div class="control">
+                    <input type="text" name="po_number" id="po_number" class="input-text" required data-validate='{"required":true}'/>
+                </div>
+            </div>
+            <div class="field required">
+                <label class="label" for="billing_address"><span><?= $block->escapeHtml(__('Billing Address')) ?></span></label>
+                <div class="control">
+                    <textarea name="billing_address" id="billing_address" class="input-text" rows="3" required data-validate='{"required":true}'></textarea>
+                </div>
+            </div>
+            <div class="field required">
+                <label class="label" for="shipping_address"><span><?= $block->escapeHtml(__('Shipping Address')) ?></span></label>
+                <div class="control">
+                    <textarea name="shipping_address" id="shipping_address" class="input-text" rows="3" required data-validate='{"required":true}'></textarea>
+                </div>
+            </div>
+            <div class="field">
+                <label class="label" for="tax_exempt_id"><span><?= $block->escapeHtml(__('Tax Exempt ID')) ?></span></label>
+                <div class="control">
+                    <input type="text" name="tax_exempt_id" id="tax_exempt_id" class="input-text"/>
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Section 3: Delivery Requirements -->
+        <fieldset class="fieldset po-section">
+            <legend class="legend"><span><?= $block->escapeHtml(__('Delivery Requirements')) ?></span></legend>
+            <div class="field choice">
+                <input type="checkbox" name="delivery_notify_before" id="delivery_notify_before" value="1" class="checkbox"/>
+                <label class="label" for="delivery_notify_before"><span><?= $block->escapeHtml(__('Notify before delivery')) ?></span></label>
+            </div>
+            <div class="field choice">
+                <input type="checkbox" name="delivery_lift_gate" id="delivery_lift_gate" value="1" class="checkbox"/>
+                <label class="label" for="delivery_lift_gate"><span><?= $block->escapeHtml(__('Lift gate service')) ?></span></label>
+            </div>
+            <div class="field choice">
+                <input type="checkbox" name="delivery_inside" id="delivery_inside" value="1" class="checkbox"/>
+                <label class="label" for="delivery_inside"><span><?= $block->escapeHtml(__('Inside delivery')) ?></span></label>
+            </div>
+            <div class="field choice">
+                <input type="checkbox" name="delivery_appointment_required" id="delivery_appointment_required" value="1" class="checkbox"/>
+                <label class="label" for="delivery_appointment_required"><span><?= $block->escapeHtml(__('Delivery appointment required')) ?></span></label>
+            </div>
+            <div class="field">
+                <label class="label" for="delivery_notes"><span><?= $block->escapeHtml(__('Delivery Notes')) ?></span></label>
+                <div class="control">
+                    <textarea name="delivery_notes" id="delivery_notes" class="input-text" rows="3" placeholder="<?= $block->escapeHtmlAttr(__('Include receiving hours, dock information, or special instructions if applicable.')) ?>"></textarea>
+                </div>
+            </div>
+            <div class="po-disclaimer">
+                <p><?= $block->escapeHtml(__('Additional services such as lift gate or inside delivery may involve extra freight charges. Our team will confirm before processing.')) ?></p>
+            </div>
+        </fieldset>
+
+        <!-- Section 4: Document Uploads -->
+        <fieldset class="fieldset po-section">
+            <legend class="legend"><span><?= $block->escapeHtml(__('Document Uploads')) ?></span></legend>
+            <p class="po-upload-info">
+                <?= $block->escapeHtml(__('Allowed formats: %1. Max size: %2 MB per file.', $block->getAllowedExtensions(), $block->getMaxFileSizeMb())) ?>
+            </p>
+            <div class="field required">
+                <label class="label" for="po_file"><span><?= $block->escapeHtml(__('Purchase Order Document')) ?></span></label>
+                <div class="control">
+                    <input type="file" name="po_file" id="po_file" class="input-file" required data-validate='{"required":true}'/>
+                </div>
+            </div>
+            <div class="field">
+                <label class="label" for="tax_exempt_file"><span><?= $block->escapeHtml(__('Tax Exempt Certificate')) ?></span></label>
+                <div class="control">
+                    <input type="file" name="tax_exempt_file" id="tax_exempt_file" class="input-file"/>
+                </div>
+            </div>
+            <div class="field">
+                <label class="label" for="supporting_file"><span><?= $block->escapeHtml(__('Supporting Document')) ?></span></label>
+                <div class="control">
+                    <input type="file" name="supporting_file" id="supporting_file" class="input-file"/>
+                </div>
+                <div class="note">
+                    <span><?= $block->escapeHtml(__('You may upload additional documents such as vendor forms, W-9 requests, or internal approvals.')) ?></span>
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Section 5: Notes -->
+        <fieldset class="fieldset po-section">
+            <legend class="legend"><span><?= $block->escapeHtml(__('Additional Notes')) ?></span></legend>
+            <div class="field">
+                <label class="label" for="notes"><span><?= $block->escapeHtml(__('General Notes / Instructions')) ?></span></label>
+                <div class="control">
+                    <textarea name="notes" id="notes" class="input-text" rows="4"></textarea>
+                </div>
+            </div>
+        </fieldset>
+
+        <div class="actions-toolbar">
+            <div class="primary">
+                <button type="submit" class="action submit primary" title="<?= $block->escapeHtmlAttr(__('Submit Purchase Order')) ?>">
+                    <span><?= $block->escapeHtml(__('Submit Purchase Order')) ?></span>
+                </button>
+            </div>
+        </div>
+    </form>
+</div>

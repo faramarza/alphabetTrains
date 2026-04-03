@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="AlphabetTrains_PurchaseOrder::purchase_orders"
+             title="Purchase Orders"
+             module="AlphabetTrains_PurchaseOrder"
+             sortOrder="90"
+             parent="Magento_Sales::sales"
+             action="purchaseorder/submission/index"
+             resource="AlphabetTrains_PurchaseOrder::view"/>
+    </menu>
+</config>
