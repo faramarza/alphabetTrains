@@ -1,0 +1,86 @@
+{
+  "state_file": "/var/lib/inventory-sync/state.json",
+
+  "magento": {
+    "base_url": "https://www.alphabettrains.com",
+    "access_token": "env:MAGENTO_ACCESS_TOKEN",
+    "source_code": "default",
+    "batch_size": 100,
+    "lookup_chunk": 100,
+    "timeout": 60
+  },
+
+  "imap": {
+    "host": "imap.gmail.com",
+    "port": 993,
+    "username": "env:IMAP_USER",
+    "password": "env:IMAP_PASSWORD",
+    "mailbox": "Inventory",
+    "search_days": 8,
+    "mark_seen": false
+  },
+
+  "notify": {
+    "smtp_host": "smtp.gmail.com",
+    "smtp_port": 465,
+    "use_ssl": true,
+    "username": "env:IMAP_USER",
+    "password": "env:IMAP_PASSWORD",
+    "from": "inventory-sync@alphabettrains.com",
+    "to": ["faramarza@gmail.com"]
+  },
+
+  "guards": {
+    "min_rows": 25,
+    "max_zero_pct": 60,
+    "max_missing_sku_pct": 30
+  },
+
+  "vendors": [
+    {
+      "name": "Manufacturer A",
+      "from_contains": "@manufacturer-a.com",
+      "attachment_pattern": "*.csv",
+      "encoding": "utf-8-sig",
+      "delimiter": ",",
+      "skip_rows": 0,
+      "qty_threshold": 0,
+      "zero_qty_forces_out": true,
+      "columns": {
+        "sku": ["SKU", "Item Number", "Item #", "Part Number", "Product Code"],
+        "qty": ["QTY", "Quantity", "Qty Available", "On Hand", "Available"],
+        "status": ["Status", "Availability", "Stock Status"]
+      },
+      "status_map": {
+        "in stock": 1,
+        "available": 1,
+        "y": 1,
+        "out of stock": 0,
+        "backordered": 0,
+        "discontinued": 0,
+        "n": 0
+      }
+    },
+    {
+      "name": "Manufacturer B",
+      "from_contains": "@manufacturer-b.com",
+      "subject_contains": "inventory",
+      "attachment_pattern": "*.csv",
+      "encoding": "utf-8-sig",
+      "delimiter": ",",
+      "skip_rows": 0,
+      "qty_threshold": 0,
+      "zero_qty_forces_out": true,
+      "columns": {
+        "sku": ["sku", "item_no"],
+        "qty": ["on_hand", "qty"],
+        "status": ["stock_status"]
+      },
+      "status_map": {
+        "instock": 1,
+        "outofstock": 0,
+        "discontinued": 0
+      }
+    }
+  ]
+}

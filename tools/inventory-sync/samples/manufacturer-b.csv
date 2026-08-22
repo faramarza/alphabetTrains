@@ -1,0 +1,6 @@
+sku,on_hand,stock_status
+AT-2001,44,InStock
+AT-2002,0,OutOfStock
+AT-2003,9,InStock
+AT-2004,2,InStock
+AT-2005,0,Discontinued

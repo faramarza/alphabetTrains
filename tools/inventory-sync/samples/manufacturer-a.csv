@@ -1,0 +1,10 @@
+Item Number,Description,Qty Available,Stock Status
+AT-1001,Wooden Letter A Train Car,12,In Stock
+AT-1002,Wooden Letter B Train Car,0,Out of Stock
+AT-1003,Wooden Letter C Train Car,7,In Stock
+AT-1004,Wooden Letter D Train Car,3,In Stock
+AT-1005,Wooden Letter E Train Car,,Discontinued
+AT-1006,Wooden Letter F Train Car,"1,250",In Stock
+AT-1007,Wooden Letter G Train Car,5,In Stock
+AT-1008,Wooden Letter H Train Car,0,In Stock
+AT-9999,Retired Caboose,4,In Stock
