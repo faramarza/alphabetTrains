@@ -6,12 +6,21 @@ namespace AlphabetTrains\PurchaseOrder\Controller\Adminhtml\Submission;
 
 use Magento\Backend\App\Action;
 use Magento\Backend\App\Action\Context;
+use Magento\Framework\App\Action\HttpPostActionInterface;
 use AlphabetTrains\PurchaseOrder\Model\SubmissionFactory;
 use AlphabetTrains\PurchaseOrder\Model\ResourceModel\Submission as SubmissionResource;
 
-class Save extends Action
+class Save extends Action implements HttpPostActionInterface
 {
     public const ADMIN_RESOURCE = 'AlphabetTrains_PurchaseOrder::manage';
+
+    private const ALLOWED_STATUSES = [
+        'New',
+        'Under Review',
+        'Approved',
+        'Rejected',
+        'Completed',
+    ];
 
     public function __construct(
         Context $context,
@@ -29,6 +38,11 @@ class Save extends Action
         if (!$id || !$status) {
             $this->messageManager->addErrorMessage(__('Invalid request.'));
             return $this->resultRedirectFactory->create()->setPath('*/*/');
+        }
+
+        if (!in_array($status, self::ALLOWED_STATUSES, true)) {
+            $this->messageManager->addErrorMessage(__('Invalid status value.'));
+            return $this->resultRedirectFactory->create()->setPath('*/*/view', ['id' => $id]);
         }
 
         try {

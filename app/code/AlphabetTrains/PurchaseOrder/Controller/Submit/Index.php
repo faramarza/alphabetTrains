@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace AlphabetTrains\PurchaseOrder\Controller\Submit;
 
 use Magento\Framework\App\Action\HttpPostActionInterface;
-use Magento\Framework\App\RequestInterface;
+use Magento\Framework\App\Request\Http as HttpRequest;
 use Magento\Framework\Controller\Result\RedirectFactory;
 use Magento\Framework\Data\Form\FormKey\Validator as FormKeyValidator;
 use Magento\Framework\Message\ManagerInterface;
@@ -37,7 +37,7 @@ class Index implements HttpPostActionInterface
     ];
 
     public function __construct(
-        private readonly RequestInterface $request,
+        private readonly HttpRequest $request,
         private readonly RedirectFactory $redirectFactory,
         private readonly FormKeyValidator $formKeyValidator,
         private readonly ManagerInterface $messageManager,

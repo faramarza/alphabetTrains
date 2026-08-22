@@ -30,7 +30,18 @@
         </settings>
         <bookmark name="bookmarks"/>
         <columnsControls name="columns_controls"/>
-        <filterSearch name="fulltext"/>
+        <filterSearch name="fulltext">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="provider" xsi:type="string">purchaseorder_submission_listing.purchaseorder_submission_listing_data_source</item>
+                    <item name="chipsProvider" xsi:type="string">purchaseorder_submission_listing.purchaseorder_submission_listing.listing_top.listing_filters_chips</item>
+                    <item name="storageConfig" xsi:type="array">
+                        <item name="provider" xsi:type="string">purchaseorder_submission_listing.purchaseorder_submission_listing.listing_top.bookmarks</item>
+                        <item name="namespace" xsi:type="string">current.search</item>
+                    </item>
+                </item>
+            </argument>
+        </filterSearch>
         <filters name="listing_filters"/>
         <paging name="listing_paging"/>
     </listingToolbar>
@@ -78,10 +89,12 @@
                 <label translate="true">PO Number</label>
             </settings>
         </column>
-        <column name="status" sortOrder="70">
+        <column name="status" sortOrder="70" component="Magento_Ui/js/grid/columns/select">
             <settings>
-                <filter>text</filter>
+                <filter>select</filter>
+                <dataType>select</dataType>
                 <label translate="true">Status</label>
+                <options class="AlphabetTrains\PurchaseOrder\Model\Source\Status"/>
             </settings>
         </column>
         <actionsColumn name="actions" class="AlphabetTrains\PurchaseOrder\Ui\Component\Listing\Column\Actions" sortOrder="80">

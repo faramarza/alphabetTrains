@@ -10,7 +10,7 @@
                 <customer_confirmation_enabled>0</customer_confirmation_enabled>
             </general>
             <file_upload>
-                <allowed_extensions>pdf,doc,docx,xls,xlsx,jpg,png</allowed_extensions>
+                <allowed_extensions>pdf,doc,docx,xls,xlsx,jpg,jpeg,png</allowed_extensions>
                 <max_file_size>15</max_file_size>
             </file_upload>
         </purchase_order>

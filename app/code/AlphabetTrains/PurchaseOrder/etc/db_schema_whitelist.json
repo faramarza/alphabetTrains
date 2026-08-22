@@ -29,7 +29,8 @@
         "index": {
             "PURCHASE_ORDER_SUBMISSION_EMAIL": true,
             "PURCHASE_ORDER_SUBMISSION_PO_NUMBER": true,
-            "PURCHASE_ORDER_SUBMISSION_STATUS": true
+            "PURCHASE_ORDER_SUBMISSION_STATUS": true,
+            "PURCHASE_ORDER_SUBMISSION_FULLTEXT": true
         },
         "constraint": {
             "PRIMARY": true

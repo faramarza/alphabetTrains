@@ -93,19 +93,19 @@ if (!$submission->getId()) {
                 <?php if ($submission->getData('po_file_path')): ?>
                 <tr>
                     <th><?= $block->escapeHtml(__('Purchase Order Document')) ?></th>
-                    <td><a href="<?= $block->escapeUrl($block->getFileUrl($submission->getData('po_file_path'))) ?>" target="_blank"><?= $block->escapeHtml($submission->getData('po_file_name')) ?></a></td>
+                    <td><a href="<?= $block->escapeUrl($block->getFileDownloadUrl('po')) ?>"><?= $block->escapeHtml($submission->getData('po_file_name')) ?></a></td>
                 </tr>
                 <?php endif; ?>
                 <?php if ($submission->getData('tax_exempt_file_path')): ?>
                 <tr>
                     <th><?= $block->escapeHtml(__('Tax Exempt Certificate')) ?></th>
-                    <td><a href="<?= $block->escapeUrl($block->getFileUrl($submission->getData('tax_exempt_file_path'))) ?>" target="_blank"><?= $block->escapeHtml($submission->getData('tax_exempt_file_name')) ?></a></td>
+                    <td><a href="<?= $block->escapeUrl($block->getFileDownloadUrl('tax_exempt')) ?>"><?= $block->escapeHtml($submission->getData('tax_exempt_file_name')) ?></a></td>
                 </tr>
                 <?php endif; ?>
                 <?php if ($submission->getData('supporting_file_path')): ?>
                 <tr>
                     <th><?= $block->escapeHtml(__('Supporting Document')) ?></th>
-                    <td><a href="<?= $block->escapeUrl($block->getFileUrl($submission->getData('supporting_file_path'))) ?>" target="_blank"><?= $block->escapeHtml($submission->getData('supporting_file_name')) ?></a></td>
+                    <td><a href="<?= $block->escapeUrl($block->getFileDownloadUrl('supporting')) ?>"><?= $block->escapeHtml($submission->getData('supporting_file_name')) ?></a></td>
                 </tr>
                 <?php endif; ?>
             </table>
@@ -124,8 +124,8 @@ if (!$submission->getId()) {
     <?php endif; ?>
 
     <div class="admin__page-section" style="margin-top:20px;">
-        <button type="button" class="action-default scalable back" onclick="setLocation('<?= $block->escapeJs($block->getBackUrl()) ?>')">
+        <a href="<?= $block->escapeUrl($block->getBackUrl()) ?>" class="action-default scalable back">
             <span><?= $block->escapeHtml(__('Back to List')) ?></span>
-        </button>
+        </a>
     </div>
 </div>

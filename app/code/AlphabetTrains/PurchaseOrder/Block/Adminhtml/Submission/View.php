@@ -8,7 +8,6 @@ use Magento\Backend\Block\Template;
 use Magento\Backend\Block\Template\Context;
 use AlphabetTrains\PurchaseOrder\Model\SubmissionFactory;
 use AlphabetTrains\PurchaseOrder\Model\ResourceModel\Submission as SubmissionResource;
-use Magento\Store\Model\StoreManagerInterface;
 
 class View extends Template
 {
@@ -18,7 +17,6 @@ class View extends Template
         Context $context,
         private readonly SubmissionFactory $submissionFactory,
         private readonly SubmissionResource $submissionResource,
-        private readonly StoreManagerInterface $storeManager,
         array $data = []
     ) {
         parent::__construct($context, $data);
@@ -34,12 +32,16 @@ class View extends Template
         return $this->submission;
     }
 
-    public function getFileUrl(string $path): string
+    public function getFileDownloadUrl(string $type): string
     {
-        if (empty($path)) {
+        $submission = $this->getSubmission();
+        if (empty($submission->getData($type . '_file_path'))) {
             return '';
         }
-        return $this->storeManager->getStore()->getBaseUrl(\Magento\Framework\UrlInterface::URL_TYPE_MEDIA) . $path;
+        return $this->getUrl('*/*/download', [
+            'id' => $submission->getId(),
+            'type' => $type,
+        ]);
     }
 
     public function getSaveUrl(): string

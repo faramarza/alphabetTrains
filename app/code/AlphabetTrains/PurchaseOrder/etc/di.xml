@@ -15,4 +15,10 @@
             </argument>
         </arguments>
     </type>
+    <virtualType name="AlphabetTrains\PurchaseOrder\Model\ResourceModel\Submission\Grid\Collection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">purchase_order_submission</argument>
+            <argument name="resourceModel" xsi:type="string">AlphabetTrains\PurchaseOrder\Model\ResourceModel\Submission</argument>
+        </arguments>
+    </virtualType>
 </config>

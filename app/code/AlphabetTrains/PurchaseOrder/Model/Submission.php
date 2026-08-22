@@ -9,6 +9,9 @@ use AlphabetTrains\PurchaseOrder\Model\ResourceModel\Submission as SubmissionRes
 
 class Submission extends AbstractModel
 {
+    protected $_eventPrefix = 'purchase_order_submission';
+    protected $_eventObject = 'submission';
+
     protected function _construct(): void
     {
         $this->_init(SubmissionResource::class);
